@@ -1,6 +1,15 @@
+Below is the potential pitfalls that I noticed so far.
+
 # Building Symfonion
 
-You need to install 'LogiasLisp' in advance
+You need to install 'LogiasLisp' in advance.
+Sorry, 'LogiasLisp' is not yet published to the central repository.
+Please do
+
+> git clone https://github.com/dakusui/logiaslisp.git
+> mvn install
+
+before building symfonion.
 
 # Mac OSX support
 
