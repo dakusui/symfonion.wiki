@@ -4,7 +4,7 @@
 
 Here is an example of a piece of music written in SyMFONION.
 
-    ::::javascript
+```javascript
     {
       "$parts":{
         "testviolin":{"$channel":0}
@@ -35,15 +35,20 @@ Here is an example of a piece of music written in SyMFONION.
         }
       ]
     }
+```
 
 Basically, a SyMFONION program is a JSON object and its three most important elements are, "$parts", "$patterns", and "$sequence".
 
 A value for "$parts" is a dictionary which describes 'parts' in music score (like 'piano part', 'guitar part', and so on. "$patterns" holds a set of patterns which are melodies, rhythm patterns, effect patters, and so on. And "$sequence" organizes how each pattern should be played. For instance, a pattern "test1" is played twice on a part "testviolin" in the example above.
 
 # Parts #
+By using 'parts' element you can specify which part uses which midi channel. In the example below, the part 'test' will use the midi channel '0'. Note that in symfonion language, A channel number is 0 origin.
+
+```javascript
       "$parts":{
         "test":{"$channel":0},
       },
+```
 # Notemaps #
 "Notemaps" are a bit advanced feature. By using this feature, users can configure a drum map for a pre-General MIDI age's synthesizer (Yamaha SY-77 for instance).
 (t.b.d.)
@@ -52,7 +57,7 @@ A value for "$parts" is a dictionary which describes 'parts' in music score (lik
 # Patterns #
 "Patterns" section is a dictionary and defines patterns which are referred to from inside "Sequence" section.
 
-    ::::javascript
+```javascript
     "$patterns":{
       "test1":{
         "$body":[
@@ -64,6 +69,7 @@ A value for "$parts" is a dictionary which describes 'parts' in music score (lik
         }
       }
     },
+```
 
 Each key of this dictionary has a dictionary as its corresponding value. And the dictionary for a key has three keys, which are "$notemap", "$body", and "$parameters".
 
@@ -78,16 +84,16 @@ There are two pre-defined note maps, which are "$normal" and "$percussion". "$no
 ## Body ##
 A "$body" of a pattern is a list of 'strokes' and each stroke is a dictionary like this.
 
-    ::::javascript
+```javascript
     "$body":[
       {"$notes":"C", "$length":"2", "$pan":127, "$program":2},
       {"$notes":"C", "$length":"2", "$pan":0},
     ],
-
+```
 
 Relationships between patterns, strokes, and notes are described in the figure below.
  
-      :::bash
+```bash
        +-------+   body+----------------+1     n+----------+
        |Pattern|<>-+-->|Stroke          |<>---->|  Note    |
        +-------+1  |  n+----------------+       +----------+
@@ -104,6 +110,7 @@ Relationships between patterns, strokes, and notes are described in the figure b
                    |   +----------+
                    +-->|Parameters|
     defaultParameters 1+----------+
+```
 
 A stroke is a set of Midi messages which are transmitted to a single midi channel of a midi device during a note (or notes belongs to one chord in a score) is being played.
 
@@ -114,25 +121,26 @@ These are played as independent messages on a midi device.
 On the other hand, there are some parameters which directly belong to note messages such as velocity and length. And these parameters modify the note messages directly.
 In the example below, "$velocitybase" is a parameter which modifies a note and "$volume" is a non note message which is translated into a control change message (#7).
 
-    ::::javascript
+```javascript
     {
       "$notes":"C",
       "$velocitybasse":100,
       "$volume":88,
     }
-
+```
 
 But in terms of SyMFONION syntax, users can not tell which attributes are parameters for a note and which are non-note messages. But the developer of SyMFONION thought that it is not important for users and SyMFONION should abstract the midi message/event structure. In other words, users do not need to know if an attribute is a note parameter or a non-note message.
 
 ### Notes ###
 Notes in a stroke must match a regular expression pattern defined by a string below. (This is a "Java-style" regular expression and its syntax slightly different from other ones such as perl's. Refer to this document. http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html)
 
-    ::::java
+```java
     "([A-Zac-z])([#b]*)([><]*)([\\+\\-]*)"
+```
 
 For example, strings below are valid for this attribute.
 
-    ::::java
+```java
     "C";                  // Translated to "C3" (Note number 60)
     "D#";                 // "D sharp" (Note number 63)
     "D##";                // "D doublesharp" (Note number 64)
@@ -149,21 +157,23 @@ For example, strings below are valid for this attribute.
     "C>#+";               // You can use ">", "#", and "+" (and other modifiers) in combination.
     "CEG";                // Chord C (C3, E3, and G3 will be played at once.)
     "C#>>+++E#++G#+";     // You can also use modifier in combination even when you are writing a chord.
+```
     
 ### Non-note messages ###
 Some of non-note messages, for example '$volume', can have arrays as their values.
 
-    ::::javascript
+```javascript
     {
         "$notes":"C",
         "$volume":[0,10,20,40]
     }
+```
 
 If this stroke is a quarter note, 4 volume messages (control change #7) each of whose length is equal to sixteenth note are sent one after another. The values of of the messages will be 0, 10, 20, and 40.
 
 You can omit values in between concrete values like this,
 
-    ::::javascript
+```javascript
     {
         "$notes":"C",
         "$volume":[0,,,40]
@@ -172,11 +182,12 @@ You can omit values in between concrete values like this,
         "$notes":"C",
         "$volume":[0,,,80,,,100]
     },
+```
 
 SyMFONION fills the gap by using linearization.
 And if you give an integer to "$volume" attribute, its considered as an array which has only one value. In other words, strokes in the example below are equivalent to each other.
 
-    ::::javascript
+```javascript
     {
         "$notes":"C",
         "$volume":80
@@ -185,18 +196,19 @@ And if you give an integer to "$volume" attribute, its considered as an array wh
         "$notes":"C",
         "$volume":[80]
     },
-
+```
 
 This feature is called "arrayable" and users can use this features for "$volume", "$pan", "$reverb", and so on.
 
 #### Volume ####
 This feature is 'arrayable'.
 
-    ::::javascript
+```javascript
     {
         "$notes":"C",
         "$volume":[0,,,70,,,80],
     }
+```
 
 Volume change messages (control change #7) are sent with given values to the channel with which this pattern is associated through a part.
 
@@ -204,44 +216,48 @@ Volume change messages (control change #7) are sent with given values to the cha
 #### Pan ####
 This feature is 'arrayable'.
 
-    ::::javascript
+```javascript
     {
         "$notes":"C",
         "$pan":[0,,,,,,127],
     }
+```
 
 Pan change messages (control change #10) are sent with given values to the channel with which this pattern is associated through a part.
 
 #### Reverb ####
 This feature is 'arrayable'.
 
-    ::::javascript
+```javascript
     {
         "$notes":"C",
         "$reverb":[0,,,,,,127],
     }
+```
 
 Reverb change messages (control change #91) are sent with given values to the channel with which this pattern is associated through a part.
 
 #### Chorus ####
 This feature is 'arrayable'.
 
-    ::::javascript
+```javascript
     {
         "$notes":"C",
         "$chorus":[0,,,,,,127],
     }
+```
 
 Chorus change messages (control change #93) are sent with given values to the channel with which this pattern is associated through a part.
 
 #### Pitch ####
 This feature is 'arrayable'.
 
-    ::::javascript
+```javascript
     {
         "$notes":"C",
         "$pitch":[0,,,,,,127],
     }
+```
 
 Pitch bend messages are sent with given values to the channel with which this pattern is associated through a part.
 
@@ -250,33 +266,36 @@ Pitch bend messages are sent with given values to the channel with which this pa
 #### Modulation ####
 This feature is 'arrayable'.
 
-    ::::javascript
+```javascript
     {
         "$notes":"C",
         "$modulation":[0,,,,,,127],
     }
+```
 
 Modulation wheel messages (control change #1) are sent with given values to the channel with which this pattern is associated through a part.
 
 #### Program ####
 This feature is NOT 'arrayable'.
 
-    ::::javascript
+```javascript
     {
         "$notes":"C",
         "$program":0,
     }
+```
 
 A program change message is sent with a given value to the channel with which this pattern is associated through a part.
 
 #### Tempo ####
 This feature is NOT 'arrayable'.
 
-    ::::javascript
+```javascript
     {
         "$notes":"C",
         "$tempo":180,
     }
+```
 
 A tempo change meta message is sent with a given value to the channel with which this pattern is associated through a part.
 
@@ -285,7 +304,7 @@ Note that this affects all the tracks in the sequence being played.
 #### Sysex ####
 By using $sysex attribute users can send 'System exclusive' messages to a midi device.
 The value is a JSON array which comply with 'LogiasLisp' syntax.
-For more details, refer to [Midi System Exclusive messages].
+For more details, refer to [Midi System Exclusive messages] (t.b.d.).
 
 
 ### Note parameters ###
@@ -294,6 +313,7 @@ Actually, one note consists of two messages, one is "note on" and the other is "
 
 And usually the time between note on and note off is slight shorter than the time calculated from the tempo and the length of the note. The time between note-on and note-off is usually called 'gate-time'.
 
+```
        Note-on     Note-off
           
          | gate time  |     |
@@ -303,7 +323,7 @@ And usually the time between note on and note off is slight shorter than the tim
          |            |     |
         _|            |     |
        <_>            |     |
-   
+```
 
 
 
@@ -315,22 +335,26 @@ Each note-on message has 'velocity' value. Velocity of a note message represents
 Both of below are the same meanin
 g.
 
-    ::::javascript
+```javascript
     {"$notes":"C", "$length":"8"},
     {"$notes":"C", "$length":8},
+```
 
 But to create a dotted note, you can only use a string for "$length"
 
-    ::::javascript
+```javascript
     {"$notes":"C", "$length":"8."},   // dotted eighth note.
+```
 
 Also you can write double dotted/triple dotted notes by using a string.
 
-    ::::javascript
+```javascript
     {"$notes":"C", "$length":"8.."},  // double dotted eighth note.
+```
 
-    ::::javascript
+```javascript
     {"$notes":"C", "$length":"8..."}, // triple dotted eighth note.
+```
 
 The default value is "4", which means a quarter note.
 
@@ -341,9 +365,10 @@ And "$velocitydelta" is also an integer which specifies the value one accent sig
 
 So, the velocity value set to midi messages can be calculated by the formula below,
 
+```
     velocity value = $velocitybase + (  (number of "+" in notes)
                                       - (number of "-" in notes) ) * $velocitydelta
-
+```
 
 The default value of $velocitybase is 64 and $velocitydelta is 10
 
@@ -356,7 +381,9 @@ The default value is 0.8.
 All notes have their own number. For instance, C3 (The center "C") is 60.
 Users can transpose the notes by using this feature.
 
+```
     {"$notes":"C", "$transpose":1},
+```
 
 The example above will be played as note 61 (=C3 +1 = C3#)
 Negative values are also allowed.
@@ -370,7 +397,7 @@ the default value is 0.
 
 Since it is painful to write $gate or $velocitybase every time for notes, users can override the default values in a pattern.
 
-    ::::javascript
+```javascript
     "patternexample":{
         "$body":[
             {
@@ -393,10 +420,11 @@ Since it is painful to write $gate or $velocitybase every time for notes, users 
 
         ],
     }
+```
 
 By using this feature, the pattern above can be rewritten like this,
 
-    ::::javascript
+```javascript
     "patternexample":{
         "$body":[
             { "$notes":"CEG",},
@@ -410,6 +438,7 @@ By using this feature, the pattern above can be rewritten like this,
               "$gate":"0.5",
         }
     }
+```
 
 Users can write note parameters in "$parameters" and they are in effect all the notes under "$body" which is in the same pattern.
 
@@ -419,7 +448,7 @@ The value of the "$sequence" attribute is a list of dictionaries whose members a
 And each dictionary represents a bar in a score.
 
 
-      ::::javascript
+```javascript
       "$sequence":[
         {
           "$beats":"8/8",
@@ -434,6 +463,7 @@ And each dictionary represents a bar in a score.
           }
         },
       ],
+```
 
 ## Beats ##
 "$beats" specifies a length of the bar. Users can give a fraction as a string, like "4/4", "3/4", "16/16", and so on.
@@ -459,7 +489,7 @@ In that case, what users need to do is below,
 
 At first, define "fade-in" or "fade-out" pattern in "$patterns" section.
 
-    ::::javascript
+```javascript
     "$patterns":{
         "fade-in":{
             "$length":1,
@@ -473,10 +503,11 @@ At first, define "fade-in" or "fade-out" pattern in "$patterns" section.
             ....
         },
     }
+```
 
 Now users can write a sequence with fade-in and out.
 
-    ::::javascript
+```javascript
     "$sequence":[
         {
             "piano":["fade-in", "melody"],
@@ -488,6 +519,4 @@ Now users can write a sequence with fade-in and out.
             "piano":["fade-out", "melody"],
         },
     ]
-
-
-
+```
