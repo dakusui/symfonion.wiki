@@ -49,6 +49,17 @@ By using 'parts' element you can specify which part uses which midi channel. In 
         "test":{"$channel":0},
       },
 ```
+
+If you want to use external MIDI devices, you need to specify "$port" attribute for each part,
+
+```javascript
+    "$parts":{
+       "test":{ "$channel":0, "$port":"part1" }
+    }
+```
+
+Part names must be defined through system properties. For more detail, please refer to [[Command line parameters]].
+
 # Notemaps #
 "Notemaps" are a bit advanced feature. By using this feature, users can configure a drum map for a pre-General MIDI age's synthesizer (Yamaha SY-77 for instance).
 (t.b.d.)
