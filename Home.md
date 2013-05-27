@@ -12,16 +12,15 @@ Symfonion is now available as a library through Maven Central Repository.
 
 In order to build standalone binary (assembly), you can do
 
-'''
+```
     mvn assembly:assembly
-'''
+```
 
 and you will get symfonion-XYZ-with-dependenxies.jar file which you can run with 'java -jar' command.
 
 Or you can get it from 
 
-https://sourceforge.net/projects/symfonion/?source=directory
-
+https://s3-ap-northeast-1.amazonaws.com/symfonion/symfonion-0.7.0-jar-with-dependencies.jar
 
 ## Pages
 * [[Getting Started]]
