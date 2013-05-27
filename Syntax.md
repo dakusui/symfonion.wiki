@@ -510,7 +510,7 @@ And each dictionary represents a bar in a score.
 ## Beats ##
 "$beats" specifies a length of the bar. Users can give a fraction as a string, like "4/4", "3/4", "16/16", and so on.
 
-The current version of SyMFONION uses this information to determine the length of the bar. Therefore "8/8", "4/4", and "16/16" are considered to be completely the same thing. But in future, the system might use this for other purposes, for instance to synthesize a groove for a bar where not all the sixteenth notes have the exactly same length.
+The SyMFONION uses this information to determine the length of the bar. Therefore "8/8", "4/4", and "16/16" are considered to be completely the same thing. 
 
 The end of the bar is given by "$beats". If a pattern in the bar is longer the length given by "$beats", notes after the end  of the bar will not be played.
 
@@ -562,3 +562,17 @@ Now users can write a sequence with fade-in and out.
         },
     ]
 ```
+
+In order to set groove to be used in a sequence, users need to set "$groove" attribute for a pattern,
+
+```javascript
+    {
+			"$beats":"16/16",
+			"$patterns":{
+				"vocal":["melody1"]
+			},
+			"$groove":"16beats"
+    },
+```
+
+If the groove is not defined in "$grooves" section, an error will be reported.
