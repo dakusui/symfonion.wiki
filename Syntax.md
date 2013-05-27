@@ -91,7 +91,6 @@ A user can set this attribute to a name defined in the section "$notemaps" or pr
 
 There are two pre-defined note maps, which are "$normal" and "$percussion". "$normal" is a normal note map where "C" is mapped to 60 and "D" to 62. "$percussion" is configured for drum kits defined in General MIDI standard.
 
-
 ## Body ##
 A "$body" of a pattern is a list of 'strokes' and each stroke is a dictionary like this.
 
@@ -452,6 +451,38 @@ By using this feature, the pattern above can be rewritten like this,
 ```
 
 Users can write note parameters in "$parameters" and they are in effect all the notes under "$body" which is in the same pattern.
+
+# Groove #
+In real musical works, all the sixteenth notes have neither the same length nor the same strength. One comes at the beginning of a bar usually longer and stronger than the others usually. And if there are 4 forth notes in a bar, second and forth ones are shorter and weaker than the others. These fluctuations are called 'grooves' in DTM world.
+
+In symfonion syntax, you can define grooves like below,
+
+```javascript
+	"$grooves":{
+		"16beats":[
+		    { "$length":"16", "$ticks":28, "$accent":30 },
+		    { "$length":"16", "$ticks":20, "$accent":-10 },
+		    { "$length":"16", "$ticks":26, "$accent":10 },
+		    { "$length":"16", "$ticks":22, "$accent":-5},
+		    { "$length":"16", "$ticks":28, "$accent":20 },
+		    { "$length":"16", "$ticks":20, "$accent":-8 },
+		    { "$length":"16", "$ticks":26, "$accent":10 },
+		    { "$length":"16", "$ticks":22, "$accent":-4 },
+		    { "$length":"16", "$ticks":28, "$accent":25 },
+		    { "$length":"16", "$ticks":20, "$accent":-8 },
+		    { "$length":"16", "$ticks":26, "$accent":10 },
+		    { "$length":"16", "$ticks":22, "$accent":-5 },
+		    { "$length":"16", "$ticks":28, "$accent":15 },
+		    { "$length":"16", "$ticks":20, "$accent":-8 },
+		    { "$length":"16", "$ticks":26, "$accent":10 },
+		    { "$length":"16", "$ticks":22, "$accent":-10 }
+		]
+	},
+```
+
+In this example, there are 16 sixteenth notes each of which has independent "$ticks" and "$accent".
+If a pattern is played with this groove, the first sixteen note will be lengthen 28 MIDI ticks, while usually sixteenth notes have only 24 MIDI ticks (currently, a whole note is fixed to 384 MIDI ticks in symfonion). And 30 is added to the original velocity of the note.
+
 
 # Sequence #
 In the sequence section, users can organize patterns into one piece of music.
