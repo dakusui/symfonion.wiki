@@ -24,5 +24,6 @@ https://s3-ap-northeast-1.amazonaws.com/symfonion/symfonion-0.7.0-jar-with-depen
 
 ## Pages
 * [[Getting Started]]
+* [[Command line parameters]]
 * [[Syntax]]
 * [[Notes]]
