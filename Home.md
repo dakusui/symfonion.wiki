@@ -4,9 +4,13 @@ Welcome to the symfonion wiki!
 ## For Maven users
 Symfonion is now available as a library through Maven Central Repository.
 
-* **groupId**:     `com.github.dakusui`
-* **artifactId**:  `symfonion`
-* **version**:     `0.5`
+```xml
+<dependency>
+  <groupId>com.github.dakusui</groupId>
+  <artifactId>symfonion</artifactId>
+  <version>0.7.0</version>
+</dependency>
+```
 
 ### Stand alone symfonion
 
