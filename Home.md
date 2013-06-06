@@ -5,6 +5,6 @@ You can get
 
 ## Pages
 * [[Getting Started]]
-* [[Command line parameters]]
+* [[Command line manual]]
 * [[Syntax]]
 * [[Notes]]
