@@ -71,11 +71,9 @@ Part names must be defined through system properties. For more detail, please re
       "test1":{
         "$body":[
           {"$notes":"C", "$length":"2", "$pan":127, "$program":2},
-          {"$notes":"C", "$length":"2", "$pan":0},
+          {"$notes":"C", "$length":"2", "$pan":0}
         ],
-        "$parameters":{
-          "$length":"8",
-        }
+        "$length":"8"
       }
     },
 ```
@@ -397,14 +395,15 @@ Users can transpose the notes by using this feature.
 The example above will be played as note 61 (=C3 +1 = C3#)
 Negative values are also allowed.
 
-This parameter is not very useful when you use this with notes. This parameter should be typically used in "$parameters" dictionary which is discussed later and defines default parameters for notes in a pattern.
+This parameter is not very useful when you use this with notes. This parameter should be typically used directly under a pattern definition dictionary which is discussed later.
 
 the default value is 0.
 
+## Defining default values within a pattern ##
 
-## Base parameters ##
+Since it is painful to write $gate or $velocitybase every time for each note, users can define the default values in a pattern. Of course these default values can be overridden by each note.
 
-Since it is painful to write $gate or $velocitybase every time for each note, users can define the default values in a pattern. Of course these default values can be overridden by each note's definition.
+As discussed so far, users can write a symfonion file like below.
 
 ```javascript
     "patternexample":{
@@ -441,14 +440,12 @@ By using this feature, the pattern above can be rewritten like this,
                      :
             { "$notes":"CEG" }
         ],
-        "$parameters":{
-              "$length":"8",
-              "$gate":"0.5"
-        }
+        "$length":"8",
+        "$gate":"0.5"
     }
 ```
 
-Users can write note parameters in "$parameters" and they are in effect all the notes under "$body" which is in the same pattern.
+Users can write note parameters directly under "pattern definitions" (in the case above "pattern example" is a "pattern definition, for example) and they are in effect all the notes in "$body" attribute which is in the same pattern.
 
 # Groove #
 In real musical works, all the sixteenth notes have neither the same length nor the same strength. One comes at the beginning of a bar usually longer and stronger than the others usually. And if there are 4 forth notes in a bar, second and forth ones are shorter and weaker than the others. These fluctuations are called 'grooves' in DTM world.
