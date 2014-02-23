@@ -15,9 +15,7 @@ Here is an example of a piece of music written in SyMFONION.
             {"$notes":"C", "$length":"2", "$pan":127, "$program":2},
             {"$notes":"C", "$length":"2", "$pan":0}
           ],
-          "$parameters":{
-            "$length":"8"
-          }
+          "$length":"8"
         }
       },
       "$sequence":[
@@ -39,7 +37,7 @@ Here is an example of a piece of music written in SyMFONION.
 
 Basically, a SyMFONION program is a JSON object and its three most important elements are, "$parts", "$patterns", and "$sequence".
 
-A value for "$parts" is a dictionary which describes 'parts' in music score (like 'piano part', 'guitar part', and so on. "$patterns" holds a set of patterns which are melodies, rhythm patterns, effect patters, and so on. And "$sequence" organizes how each pattern should be played. For instance, a pattern "test1" is played twice on a part "testviolin" in the example above.
+A value for "$parts" is a dictionary which describes 'parts' in music score (like 'piano part', 'guitar part', and so on). "$patterns" holds a set of patterns which are melodies, rhythm patterns, effect patters, and so on. And "$sequence" organises how each pattern should be played. For instance, a pattern "test1" is played twice on a part "testviolin" in the example above.
 
 # Parts #
 By using 'parts' element you can specify which part uses which midi channel. In the example below, the part 'test' will use the midi channel '0'. Note that in symfonion language, A channel number is 0 origin.
@@ -82,8 +80,9 @@ Part names must be defined through system properties. For more detail, please re
     },
 ```
 
-Each key of this dictionary has a dictionary as its corresponding value. And the dictionary for a key has three keys, which are "$notemap", "$body", and "$parameters".
+Each key of this dictionary is a name of a pattern. And the key is associated with a dictionary which describes the pattern. Generally speaking a pattern is a sequence of notes, which defines something like melodies, short rhythms, and so on. 
 
+A pattern dictionary can have some keys, which are "$notemap", "$body", and base parameters like "$length", "$velocitybase", "$velocitydelta", "$length", and so on.
 
 ## Notemap ##
 
@@ -403,9 +402,9 @@ This parameter is not very useful when you use this with notes. This parameter s
 the default value is 0.
 
 
-## Parameters ##
+## Base parameters ##
 
-Since it is painful to write $gate or $velocitybase every time for notes, users can override the default values in a pattern.
+Since it is painful to write $gate or $velocitybase every time for each note, users can define the default values in a pattern. Of course these default values can be overridden by each note's definition.
 
 ```javascript
     "patternexample":{
@@ -413,22 +412,21 @@ Since it is painful to write $gate or $velocitybase every time for notes, users 
             {
               "$notes":"CEG",
               "$length":"8",
-              "$gate":"0.5",
+              "$gate":"0.5"
             },
             {
               "$notes":"CEG",
               "$length":"8",
-              "$gate":"0.5",
+              "$gate":"0.5"
             },
                      :
                      :
             {
               "$notes":"CEG",
               "$length":"8",
-              "$gate":"0.5",
-            },
-
-        ],
+              "$gate":"0.5"
+            }
+        ]
     }
 ```
 
@@ -437,15 +435,15 @@ By using this feature, the pattern above can be rewritten like this,
 ```javascript
     "patternexample":{
         "$body":[
-            { "$notes":"CEG",},
-            { "$notes":"CEG",},
+            { "$notes":"CEG" },
+            { "$notes":"CEG" },
                      :
                      :
-            { "$notes":"CEG",}
+            { "$notes":"CEG" }
         ],
         "$parameters":{
               "$length":"8",
-              "$gate":"0.5",
+              "$gate":"0.5"
         }
     }
 ```
