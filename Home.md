@@ -4,7 +4,24 @@ Please visit [Installing SyMFONION](https://github.com/dakusui/symfonion#install
 
 ```
 
-                        +--------+        +-------+
+                        +--------+        +-------+   body+----------------+1     n+----------+
+                        | Groove |        |Pattern|<>-+-->|Stroke          |<>---->|  Note    |
+                        +--------+        +-------+1  |  n+----------------+       +----------+
+                             A                A       |   |volume:int[]    |       |int key   |
+                             |1               |1      |   |pan:int[]       |       |int accent|
+                             |                |       |   |reverb:int[]    |       +----------+
+                             |                |       |   |chorus:int[]    |
+                             |                |       |   |pitch:int[]     |
+                             |                |       |   |modulation:int[]|
+                             |                |       |   |program:int     |
+                             |                |       |   |tempo:int       |
+                             |                |       |   +----------------+
+                             |                |       |defaultParameters
+                             |                |       |   +----------+
+                             |                |       +-->|Parameters|
+                             |                |          1+----------+
+                             |                |
+                        +----+---+        +---+---+
                         | Groove |        |Pattern|
                         +--------+        +-------+
                              A                A
